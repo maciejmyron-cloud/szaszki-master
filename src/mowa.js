@@ -11,7 +11,7 @@ export function mow(html){
   if(!l.length)return;if(gest)graj(l);else czeka=l}
 export const przedMowa=t=>przed=t;                 // dłuższy tekst (lekcja) czytany przed następną kwestią
 export const bezDymka=()=>ost=null;
-export function cisza(){stop();czeka=przed=ost=null}
+export function cisza(){stop();czeka?.forEach(x=>raz.delete(x));czeka=przed=ost=null}
 function stop(){if(!a)return;const x=a;a=null;x.onended=x.onerror=null;const f=setInterval(()=>{x.volume=Math.max(0,x.volume-.2);if(!x.volume){clearInterval(f);x.pause()}},20)}
 function graj(l){stop();const q=[...l];(function dalej(){const t=q.shift();if(!t){a=null;return}const x=a=new Audio;x.onended=x.onerror=dalej;x.id=idKw(t);kwestia(x.id).then(u=>{if(a!==x)return;x.src=u;return x.play()}).catch(()=>{if(a===x)a=null})})()}
 // ---------- muzyka: utwory na zmianę, z przerwą na sam deszcz ----------
