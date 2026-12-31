@@ -1,5 +1,5 @@
 // Profil na stronie publicznej: imię przy pierwszym wejściu, e-mail i hasło dla tych, którzy chcą grać na kilku urządzeniach.
-import {A,$,modal,toast,btn,esc,zwin} from './ui.js';import {S,zapisz,zastosuj} from './pamiec.js';import {STRONA,supa,podlacz,odlacz} from './chmura.js';import {zapomnij} from './gra.js';import {onlineTrwa,zapomnijStoly} from './online.js';
+import {A,$,modal,toast,btn,esc,zwin} from './ui.js';import {S,zapisz,zastosuj} from './pamiec.js';import {STRONA,supa,podlacz,odlacz} from './chmura.js';import {zapomnij} from './gra.js';import {cisza} from './mowa.js';import {onlineTrwa,zapomnijStoly} from './online.js';
 const POZ={800:'Zaczynam',1100:'Trochę gram',1400:'Gram sporo',1700:'Mocno'};let poziom=1100,konto=null,zajete=false;
 export const maProfil=()=>!!S.profil?.imie;const db=()=>!!STRONA?.sb;
 const imieOk=t=>{const i=t.replace(/\s+/g,' ').trim();if(i.length<2||i.length>20||/[<>&"]/.test(i))throw Error('Imię: od 2 do 20 znaków.');return i};
@@ -9,7 +9,7 @@ const uwaga=t=>{const e=$('#modal .blad')||$('#panel .blad.pr');if(e)e.textConte
 const zrob=f=>async()=>{if(zajete)return;zajete=true;uwaga('');try{await f()}catch(e){uwaga(e.message)}finally{zajete=false}};
 const odnow=()=>{A.odswiezRanking();A.idz(A.widok)};
 function okno(h,ak){modal(h);for(const k in ak)A.akcja(k,ak[k]);setTimeout(()=>$('#modal input')?.focus(),50)}
-export function powitanie(){okno(`<h3>Jak masz na imię?</h3>${pole('kim','Imię','maxlength="20" autocomplete="given-name"')}<h4>Jak grasz?</h4><div class="segs dwa">${Object.entries(POZ).map(([v,t])=>`<button class="seg ${v==poziom?'on':''}" data-a="kpo:${v}">${t}</button>`).join('')}</div><p class="blad" role="alert"></p><div class="rzad">${btn('Wchodzę','kwe','duzy')}</div>${db()?btn('Mam już profil','kma','cichy'):''}`,
+export function powitanie(){cisza();okno(`<h3>Jak masz na imię?</h3>${pole('kim','Imię','maxlength="20" autocomplete="given-name"')}<h4>Jak grasz?</h4><div class="segs dwa">${Object.entries(POZ).map(([v,t])=>`<button class="seg ${v==poziom?'on':''}" data-a="kpo:${v}">${t}</button>`).join('')}</div><p class="blad" role="alert"></p><div class="rzad">${btn('Wchodzę','kwe','duzy')}</div>${db()?btn('Mam już profil','kma','cichy'):''}`,
   {kpo:(v,b)=>{poziom=+v;b.parentNode.querySelectorAll('.seg').forEach(x=>x.classList.toggle('on',x==b))},kma:logowanie,
    kwe:zrob(async()=>{const imie=imieOk($('#kim').value);S.profil={imie};if(!S.zad.n&&!S.partie.length){S.cc.reczny=poziom;S.eloGra=poziom;S.eloZad=poziom+100}zapisz();modal();odnow();toast(`Witaj w klubie, ${esc(imie)}.`);await wBazie()})})}
 // profil w bazie zakłada się w tle; gdy nie ma internetu, próba wraca przy następnym wejściu

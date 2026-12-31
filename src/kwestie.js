@@ -61,7 +61,7 @@ export const WZORY=[
 [/Zaliczone w \d/,['Zaliczone! Za kilka dni zrób to jeszcze raz, szybciej.']],[/^Tu wygrana uciekła/,['Tu wygrana uciekła. Cofnij i spróbuj inaczej.']],[/^Tym ruchem remis przepadł/,['Tym ruchem remis przepadł. Cofnij i spróbuj inaczej.']],
 [/to nie to\. /,['To nie to. Spróbuj jeszcze raz.']],[/^Też dobrze, silnik/,['Też dobrze, silnik się ze mną zgadza.']],
 [/^Znalazłem \d+ mom/,['Znalazłem miejsca, w których partia ci uciekała. Obejrzyj je po kolei.']],[/^Sprawdzasz własny/,null],
-[/^Dzień dobry, jestem Stefan/,['Dzień dobry, jestem Stefan. Każde sto punktów to następny stół i następna lampa. Przy stole numer jeden siedzi tysiąc osiemset.']],[/^Najsłabszy motyw/,['Popatrz, jaki motyw idzie ci najsłabiej. Dziesięć zadań dziennie przez tydzień i zobaczysz różnicę.']]];
+[/^Dzień dobry, jestem Stefan/,['Dzień dobry, jestem Stefan. Ta pani w głębi sali, pod oknem, to Irena, mistrzyni klubu. Ogrywa tu wszystkich. Ciebie na razie też, ale od tego masz mnie.']],[/^Najsłabszy motyw/,['Popatrz, jaki motyw idzie ci najsłabiej. Dziesięć zadań dziennie przez tydzień i zobaczysz różnicę.']]];
 export const idKw=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return'k'+(h>>>0).toString(36)};
 export const wszystkie=()=>[...new Set([...Object.values(K),...Object.values(NAZ),...Object.values(MOT).map(v=>v[4]),...WZORY.flatMap(w=>w[1]||[])])];
 const poDl=Object.keys(K).sort((a,b)=>b.length-a.length);
