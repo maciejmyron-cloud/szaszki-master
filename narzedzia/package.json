@@ -1,0 +1,1 @@
+{"name":"szaszki-master-narzedzia","private":true,"type":"module","dependencies":{"@fontsource/cabin":"^6.0.2","@fontsource/poltawski-nowy":"^6.0.3","@supabase/supabase-js":"^2.121.0","chess.js":"1.4.0","esbuild":"*","stockfish":"19.0.2","three":"0.188.0"}}

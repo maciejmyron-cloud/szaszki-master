@@ -1,0 +1,16 @@
+// Komplety figur 2D: bierze SVG z folderu (zestawy z Lichess), wyrównuje rozmiar i podstawę, przebarwia pod orzech i zapisuje zasoby/figury2d.json
+// node narzedzia/figury2d.mjs <folder z zestawami> <folder z node_modules playwright-core>
+import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';
+const [IN,NM]=process.argv.slice(2),K=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),{chromium}=createRequire(path.join(path.resolve(NM),'x.js'))('playwright-core');
+const Z={klubowe:['maestro',{}],staunton:['staunty',{'#f0f0f0':'#fdf3df','#3c3c3c':'#2b1a10','#5f5955':'#402e22','#1e1e1e':'#170d07'}],turniejowe:['cburnett',{}],grube:['caliente',{}],drewniane:['rhosgfx',{'#d1774b':'#7a4c30','#bb5938':'#5a3420','#9c3d29':'#3a2012'}],proste:['mpchess',{'#ffffff':'#fff6e4','#fff':'#fff6e4'}]};
+const b=await chromium.launch({channel:'chrome'}),p=await b.newPage(),o={};
+for(const n in Z){const [d,kol]=Z[n],s={};let H=0,W=0;const m={};
+  for(const k of 'wb')for(const t of 'PNBRQK'){let x=fs.readFileSync(path.join(IN,d,k+t+'.svg'),'utf8').replace(/<\?xml.*?\?>/,'').trim();for(const c in kol)x=x.replace(new RegExp(c+'(?![0-9a-f])','gi'),'§'+c.slice(1));for(const c in kol)x=x.replaceAll('§'+c.slice(1),kol[c]);
+    const vb=x.match(/viewBox="([^"]+)"/)[1].split(/[\s,]+/).map(Number);x=x.replace(/<svg([^>]*)>/,(_,a)=>'<svg'+a.replace(/\s(width|height|viewBox)="[^"]*"/g,'')+' viewBox="@" width="512" height="512">');
+    const r=await p.evaluate(async([x,vb])=>{const M=.25,v=[vb[0]-vb[2]*M,vb[1]-vb[3]*M,vb[2]*(1+2*M),vb[3]*(1+2*M)],i=new Image;i.src='data:image/svg+xml;utf8,'+encodeURIComponent(x.replace('@',v.join(' ')));await i.decode();const c=document.createElement('canvas');c.width=c.height=900;const g=c.getContext('2d');g.drawImage(i,0,0,900,900);const a=g.getImageData(0,0,900,900).data;let x0=900,x1=0,y0=900,y1=0;for(let y=0;y<900;y++)for(let q=0;q<900;q++)if(a[(y*900+q)*4+3]>110){x0=Math.min(x0,q);x1=Math.max(x1,q);y0=Math.min(y0,y);y1=Math.max(y1,y)}const f=(q,j)=>v[j]+q/900*v[j+2];return[f(x0,0),f(x1+1,0),f(y0,1),f(y1+1,1)]},[x,vb]);
+    m[k+t]=[x,r];H=Math.max(H,r[3]-r[2]);W=Math.max(W,r[1]-r[0])}
+  const S=Math.max(H/.85,W/.9);for(const q in m){const [x,r]=m[q],cx=(r[0]+r[1])/2,f=v=>+v.toFixed(3);s[q]=x.replace('@',`${f(cx-S/2)} ${f(r[3]-S*.925)} ${f(S)} ${f(S)}`)}o[n]=s}
+fs.writeFileSync(path.join(K,'zasoby/figury2d.json'),JSON.stringify(o));
+const im=x=>`<img src="data:image/svg+xml;base64,${Buffer.from(x).toString('base64')}">`;await p.setViewportSize({width:1240,height:1330});
+await p.setContent(`<style>body{margin:8px;font:15px sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}section{display:grid;grid-template-columns:repeat(6,1fr)}i{display:block;aspect-ratio:1}img{width:100%;height:100%;display:block}</style>`+Object.keys(o).map(n=>`<div><b>${n}</b><section>${[...'wK wQ wR wB wN wP bP bN bB bR bQ bK bR bN bP wP wN wR'.split(' ')].map((q,i)=>`<i style="background:${(i+(i/6|0))%2?'#a8744a':'#ecd3a8'}">${im(o[n][q])}</i>`).join('')}</section></div>`).join(''));
+if(process.argv[4])await p.screenshot({path:process.argv[4],fullPage:true});await b.close();console.log((fs.statSync(path.join(K,'zasoby/figury2d.json')).size/1e3|0)+' kB');

@@ -1,0 +1,4 @@
+// Znaki działów -> src/znaki.js. Źródło: game-icons.net (CC BY 3.0), paczka @iconify-json/game-icons. Użycie: node narzedzia/znaki.mjs <plik icons.json>
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const K=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),g=JSON.parse(fs.readFileSync(process.argv[2])),Z={klub:'armchair',gra:'chess-knight',online:'wireframe-globe',zadania:'bullseye',lekcje:'open-book',otwarcia:'open-gate',nauka:'chess-king',analiza:'magnifying-glass',postepy:'laurels-trophy',ustawienia:'cog',powt:'cycle'};
+fs.writeFileSync(path.join(K,'src/znaki.js'),'// Znaki działów z game-icons.net (CC BY 3.0: Delapouite, Lorc). Składa narzedzia/znaki.mjs.\nexport const ZNAKI='+JSON.stringify(Object.fromEntries(Object.entries(Z).map(([k,n])=>[k,g.icons[n].body.replace(/ fill="currentColor"/g,'')])))+';\n');

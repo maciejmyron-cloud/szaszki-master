@@ -1,0 +1,16 @@
+# prywatne notatki i warsztat
+NOTATKI.md
+*.lnk
+narzedzia/robocze/
+zasoby/glosy-proby/
+# nagrania z ElevenLabs: nie wolno ich dalej rozdawać jako osobnych plików
+zasoby/glos/
+zasoby/muzyka/
+# wyniki budowania
+gra/
+internet/
+strona/
+node_modules/
+.vercel/
+supabase/.temp/
+.env*
