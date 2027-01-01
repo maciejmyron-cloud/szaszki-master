@@ -1,6 +1,6 @@
 // Postęp zapisany w przeglądarce (localStorage).
 const KEY='szaszki-master-1';
-const D=()=>({v:1,eloZad:1200,eloGra:1100,cc:{user:'',rapid:null,reczny:1100},ust:{widok:typeof innerWidth!='undefined'&&innerWidth<700?'2d':'3d',plansza:'orzech',jakosc:'wysoka',glos:.7,dzwiek:true,deszcz:true,mowa:true,muzyka:1,podpowiedziRuchow:true,figury:'klasyczne',figury2d:'staunton',pora:'auto',termometr:true},hist:[],zad:{n:0,ok:0,widziane:{}},motywy:{},powt:{},otw:{},konc:{},lekcje:{},partie:[],wlasne:[],bledy:{},dni:{},zryw:0,trwa:null,toku:{l:{},k:{},o:{},ost:{}},stoly:{},tr:{d:'',wl:false,pom:{},k:null},wyb:{tc:'600+0'},wybO:{}});
+const D=()=>({v:1,eloZad:1200,eloGra:1100,cc:{user:'',rapid:null,reczny:1100},ust:{widok:typeof innerWidth!='undefined'&&innerWidth<700?'2d':'3d',plansza:'orzech',jakosc:'wysoka',glos:.7,dzwiek:true,deszcz:true,mowa:true,muzyka:1,podpowiedziRuchow:true,figury:'klasyczne',figury2d:'staunton',pora:'auto',termometr:true},hist:[],zad:{n:0,ok:0,widziane:{}},motywy:{},powt:{},otw:{},konc:{},lekcje:{},kursy:{},kpow:{},partie:[],wlasne:[],bledy:{},dni:{},zryw:0,trwa:null,toku:{l:{},k:{},o:{},c:{},ost:{}},stoly:{},tr:{d:'',wl:false,pom:{},k:null},wyb:{tc:'600+0'},wybO:{}});
 const mer=(a,b)=>{for(const k in b)if(b[k]&&typeof b[k]=='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]=='object')mer(a[k],b[k]);else a[k]=b[k];return a};
 export let S=D();try{const x=localStorage.getItem(KEY);if(x)S=mer(D(),JSON.parse(x))}catch{}S.ust.plansza2||=S.ust.plansza;
 let poZapisie=null;export const naZapis=f=>poZapisie=f;
@@ -16,11 +16,11 @@ export const eksport=()=>JSON.stringify(S);export function reset(){localStorage.
 export const data=(d=new Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 export const zaDni=n=>{const d=new Date;d.setDate(d.getDate()+n);return data(d)};
 export const dzien=()=>S.dni[data()]||={zad:0,ok:0,partie:0,otw:0,konc:0,powt:0,ana:0};
-// przerwane lekcje, końcówki i linie: t = l/k/o; ost = to, co otworzyć od razu po wejściu w dział
+// przerwane lekcje, końcówki i linie: t = l/k/o/c (lekcja, końcówka, otwarcie, rozdział kursu); ost = to, co otworzyć od razu po wejściu w dział
 export const przerwij=(t,id,x)=>{S.toku[t][id]={...x,c:Date.now()};zapisz()};
 export const skonczone=(t,id)=>{delete S.toku[t][id];if(S.toku.ost[t]==id)S.toku.ost[t]=null;zapisz()};
 export const otworz=(t,id)=>{S.toku.ost[t]=id;zapisz()};
-export const ostatnie=t=>Object.entries(t?{[t]:S.toku[t]}:{l:S.toku.l,k:S.toku.k,o:S.toku.o}).flatMap(([t,o])=>Object.entries(o).map(([id,x])=>({t,id,...x}))).sort((a,b)=>b.c-a.c);
+export const ostatnie=t=>Object.entries(t?{[t]:S.toku[t]}:{l:S.toku.l,k:S.toku.k,o:S.toku.o,c:S.toku.c}).flatMap(([t,o])=>Object.entries(o).map(([id,x])=>({t,id,...x}))).sort((a,b)=>b.c-a.c);
 export const wysokosc=()=>Math.round(S.cc.rapid??S.cc.reczny??1100);
 // dzień liczy się do serii: 5 zadań albo partia, linia otwarcia, lekcja, końcówka
 export const zaliczony=x=>!!x&&!!(x.zad>=5||x.partie||x.otw||x.konc);

@@ -3,13 +3,13 @@ import {Chess} from 'chess.js';
 import {A,$,panel,toast,trener,btn,naglowek,plyta,zwin,pasek,ocenaPasek,wolno,pokaz,wykonaj,promocja,czekaj,fig,werdykt,pasekW} from './ui.js';
 import {S,zapisz,dzien,powtorka,zalegle,data,przerwij,skonczone,otworz,ostatnie,zaDni} from './pamiec.js';import {dzw} from './dzwiek.js';import {przedMowa,cisza} from './mowa.js';import {KW,czysc,ZPAM} from './kwestie.js';
 import {OTWARCIA} from './otwarcia.js';import {KONCOWKI} from './koncowki.js';import {LEKCJE} from './lekcje.js';
-import {url} from './ikony.js';import {uci,zUci,strata,sanUci,wyjasnij} from './trener.js';import {trwaT,dalejT,idzT} from './trening.js';import {film} from './film.js';
+import {ROZDZ} from './kursy.js';import {url} from './ikony.js';import {uci,zUci,strata,sanUci,wyjasnij} from './trener.js';import {trwaT,dalejT,idzT} from './trening.js';import {film} from './film.js';
 export const linie=OTWARCIA.flatMap(o=>o.linie.map(([n,t],i)=>{const r=[];for(const m of t.matchAll(/([^\s{}]+)(?:\s*\{([^}]*)\})?/g))r.push({san:m[1],kom:m[2]});return{id:o.id+i,o,n,r}}));
 const krotko=n=>n.replace(/ \(.*\)$/,'');
 export const linieDebiutu=id=>linie.filter(l=>l.o.id==id);
 let st=null,licz=0;
 // ---------- przerwane rzeczy: skąd wznowić i jak to nazwać ----------
-export function opisToku(x){if(x.t=='l'){const l=LEKCJE.find(l=>l.id==x.id);return l&&{t:'Lekcja: '+l.nazwa,m:x.f=='t'?'sprawdzian':`krok ${Math.min(x.i+1,l.kroki.length)} z ${l.kroki.length}`,a:'lekcje/l-'+x.id}}if(x.t=='k'){const k=KONCOWKI.find(k=>k.id==x.id);return k&&{t:'Końcówka: '+k.nazwa,m:`po ${x.n} ${x.n==1?'ruchu':'ruchach'}`,a:'nauka/k-'+x.id}}const l=linie.find(l=>l.id==x.id);return l&&{t:`${l.o.nazwa}: ${krotko(l.n)}`,m:`${Math.round(x.i/l.r.length*100)}%`,a:'otwarcia/'+x.id}}
+export function opisToku(x){if(x.t=='l'){const l=LEKCJE.find(l=>l.id==x.id);return l&&{t:'Lekcja: '+l.nazwa,m:x.f=='t'?'sprawdzian':`krok ${Math.min(x.i+1,l.kroki.length)} z ${l.kroki.length}`,a:'lekcje/l-'+x.id}}if(x.t=='k'){const k=KONCOWKI.find(k=>k.id==x.id);return k&&{t:'Końcówka: '+k.nazwa,m:`po ${x.n} ${x.n==1?'ruchu':'ruchach'}`,a:'nauka/k-'+x.id}}if(x.t=='c'){const r=ROZDZ.find(r=>r.id==x.id);return r&&{t:'Kurs: '+r.r.n,m:`pozycja ${x.i+1} z ${r.r.k.length}`,a:'kursy/c-'+x.id}}const l=linie.find(l=>l.id==x.id);return l&&{t:`${l.o.nazwa}: ${krotko(l.n)}`,m:`${Math.round(x.i/l.r.length*100)}%`,a:'otwarcia/'+x.id}}
 const dokoncz=t=>{const x=ostatnie(t)[0],o=x&&opisToku(x);return o?plyta('Dokończ',o.t.replace(/^(Lekcja|Końcówka): /,''),'dok:'+x.id,o.m):''};
 const wToku=(t,id)=>{const x=S.toku[t][id],o=x&&opisToku({t,id,...x});return o?`<small class="tok">${o.m||'w trakcie'}</small>`:''};
 const wracamy=()=>toast('Wracasz tam, gdzie skończyłeś.');

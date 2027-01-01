@@ -8,6 +8,7 @@ Szachy po polsku z trenerem Stefanem. Celem jest droga od początkującego do 18
 
 - **Trening dnia**: zadania, powtórka błędów, otwarcie, lekcja, partia i analiza jednym ciągiem.
 - **„Pokaż dlaczego”**: zły ruch i odpowiedź rywala odgrywane na planszy.
+- **Kursy**: 59 rozdziałów w sześciu kursach: maty, taktyka, podstawy według Capablanki, końcówki pionowe i wieżowe, ofiary.
 - **Partie**: dziesięciu rywali od 800 do 2000 i Automat, z trenerem albo na ranking.
 - **Stoły online**: stawiasz stół, wysyłasz link, znajomy siada.
 - **Zadania**: 13 268 z bazy Lichess, według poziomu i motywu.

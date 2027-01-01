@@ -8,7 +8,9 @@ Kod w `src/` i `narzedzia/`: GPL-3.0.
 | chess.js | Jeff Hlywa | BSD-2-Clause |
 | three.js | autorzy three.js | MIT |
 | supabase-js | Supabase | MIT |
-| Zadania (`zasoby/zadania.js`) | [baza Lichess](https://database.lichess.org/#puzzles) | CC0 |
+| Zadania (`zasoby/zadania.js`, `src/kursy/zadania.js`) | [baza Lichess](https://database.lichess.org/#puzzles) | CC0 |
+| Kursy (`src/kursy/`): przykłady i zasady | J. R. Capablanca, [Chess Fundamentals](https://www.gutenberg.org/ebooks/33870) (1921) | domena publiczna |
+| Kursy: kolejność tematów | wzorowana na [Lichess Practice](https://lichess.org/practice), objaśnienia własne | |
 | Figury 2D „Staunton” i „Klubowe” | sadsnake1 | CC BY-NC-SA 4.0 (tylko niekomercyjnie) |
 | Figury 2D „Grube” | avi | CC BY-NC-SA 4.0 (tylko niekomercyjnie) |
 | Figury 2D „Turniejowe” | Colin M.L. Burnett | GPL-2.0 lub nowsza |
