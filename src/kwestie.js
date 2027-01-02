@@ -1,10 +1,10 @@
 // Co mówi Stefan. Klucz = tekst z dymka (bez znaczników), wartość = wersja do przeczytania na głos.
 // Nagrania: narzedzia/glos.mjs. Dymki z wariantami silnika (konkretne ruchy) mają wersje ogólne w WZORY.
-import {LEKCJE,MOTYWY} from './lekcje.js';import {KONCOWKI} from './koncowki.js';import {OTWARCIA} from './otwarcia.js';
+import {LEKCJE,MOTYWY} from './lekcje.js';import {KONCOWKI} from './koncowki.js';import {OTWARCIA} from './otwarcia.js';import {ROZDZ} from './kursy.js';import {rozbij} from './kursy/klocki.js';
 export const czysc=t=>String(t).replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const LIT={a:'a',b:'be',c:'ce',d:'de',e:'e',f:'ef',g:'gie',h:'ha'},CYF=['','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem'],FIG={K:'król',H:'hetman',W:'wieża',G:'goniec',S:'skoczek'},pole=p=>LIT[p[0]]+' '+CYF[p[1]];
 // zapis szachowy na słowa: Sxe5 -> skoczek bije na e pięć
-export const mowa=t=>czysc(t).replace(/\bb1-h7\b/g,'od be jeden do ha siedem').replace(/\.{0,3}\b([KHWGS])([a-h])?(x)?([a-h][1-8])([+#])?/g,(_,f,l,x,p,s)=>FIG[f]+(l?' z '+LIT[l]:'')+(x?' bije na ':l?' na ':' ')+pole(p)+(s=='+'?' z szachem':s?' i mat':'')).replace(/\.{3}(?=[a-h][1-8])/g,'').replace(/\b([a-h][1-8])\b/g,(_,p)=>pole(p)).replace(/\b(lini[ęaię]) ([a-h])\b/g,(_,l,a)=>l+' '+LIT[a]).replace(/ albo d,/,' albo de,').replace(/ albo d\./,' albo de.')
+export const mowa=t=>czysc(t).replace(/\bb1-h7\b/g,'od be jeden do ha siedem').replace(/\.{0,3}\b([KHWGS])([a-h])?(x)?([a-h][1-8])([+#])?/g,(_,f,l,x,p,s)=>FIG[f]+(l?' z '+LIT[l]:'')+(x?' bije na ':l?' na ':' ')+pole(p)+(s=='+'?' z szachem':s?' i mat':'')).replace(/\.{3}(?=[a-h][1-8])/g,'').replace(/\b([a-h][1-8])\b/g,(_,p)=>pole(p)).replace(/\b(lini[ęaiąę]) ([a-h])\b/g,(_,l,a)=>l+' '+LIT[a]).replace(/\b([Pp]ion(?:em|a|y|owi|ami|ów)?) ([a-h])\b(?: i ([a-h])\b)?/g,(_,p,a,b)=>p+' '+LIT[a]+(b?' i '+LIT[b]:'')).replace(/ albo d,/,' albo de,').replace(/ albo d\./,' albo de.')
   .replace(/\bPRZED\b/g,'przed').replace(/Na 1100\b/,'Na poziomie tysiąca stu').replace('10+0','dziesięć minut').replace('15+10','piętnaście minut z dodatkiem').replace('do 10. ruchu','do dziesiątego ruchu').replace(/(^| )1\. /,'$1Po pierwsze: ').replace(/ 2\. /,' Po drugie: ').replace(/ 3\. /,' Po trzecie: ');
 const K={};const dod=(k,v)=>K[czysc(k)]=v||mowa(k);export const KW=K;
 // ---------- otwarcia: najkrótsze komentarze pełnym zdaniem ----------
@@ -19,6 +19,10 @@ for(const [n,o] of Object.values(MOTYWY))if(o)dod(`Motyw: ${n}. ${o}`,mowa(`Moty
 const NAZ={mateIn1:'To był mat w jednym.',mateIn2:'To był mat w dwóch.',mateIn3:'To był mat w trzech.',fork:'To był widelec.',pin:'To było związanie.',skewer:'To była szpila.',discoveredAttack:'To był atak z odsłony.',hangingPiece:'To była wisząca figura.',deflection:'To było odciągnięcie.',attraction:'To było zwabienie.',backRankMate:'To był mat na ostatniej linii.',trappedPiece:'To była uwięziona figura.',sacrifice:'To była ofiara.',defensiveMove:'To był jedyny ruch w obronie.',quietMove:'To był cichy ruch.',intermezzo:'To był ruch wtrącony.',promotion:'To była przemiana.',advancedPawn:'Tu rozstrzygał zaawansowany pion.',pawnEndgame:'To była końcówka pionowa.',rookEndgame:'To była końcówka wieżowa.',exposedKing:'Tu rozstrzygał odsłonięty król.',kingsideAttack:'To był atak na skrzydle królewskim.',capturingDefender:'To było usunięcie obrońcy.',interference:'To była przesłona.',doubleCheck:'To był podwójny szach.',smotheredMate:'To był duszony mat.',xRayAttack:'To był rentgen.',zugzwang:'To był zugzwang.'};
 const KR=Object.fromEntries(Object.entries(NAZ).map(([m,t])=>[K[czysc(`Motyw: ${MOTYWY[m][0]}. ${MOTYWY[m][1]}`)],t]));export const krotko=t=>KR[t]||t;
 dod('Rozwijasz się i trzymasz Sf3 broniony.','Rozwijasz się i bronisz skoczka na ef trzy.');
+// ---------- kursy: nagrane są te (w pozostałych Stefan milczy) ----------
+export const MOWI=['film','maty','taktyka','wieze','ofiary'];
+const KU={};export const tekstyR=x=>x.r.k.flatMap(k=>[k.q,...(k.t=='p'?rozbij(k.l).map(m=>m.kom):[]),k.a].filter(Boolean));
+for(const x of ROZDZ)if(MOWI.includes(x.c.id))for(const t of tekstyR(x))if(!K[czysc(t)])KU[czysc(t)]=mowa(t);
 // ---------- stałe kwestie ----------
 ['Grasz białymi. Przed każdym ruchem: co grozi rywal, i czy mam szacha, bicie, groźbę?','Grasz czarnymi. Przed każdym ruchem: co grozi rywal, i czy mam szacha, bicie, groźbę?','Partia na ranking. Ja tylko patrzę. Pogadamy po wszystkim.','Wracamy do przerwanej partii.','Zatrzymaj się tutaj. Jest coś bardzo mocnego. Zacznij od szachów.','Rywal się pomylił. Szachy, bicia, groźby: co się zmieniło po jego ruchu?','Dobrze. Policz do końca: ruch, odpowiedź rywala, i dopiero wtedy oceń.','Szukaj motywu: mat.','Szukaj motywu: widelec.','Szukaj motywu: atak z odsłony.','Szukaj motywu: związanie.','Szukaj motywu: szpila.','Przejrzyj wszystkie bicia.','Zacznij od szachów.','Nic nie wisi. Popraw najgorszą figurę albo zadbaj o króla.',
  'Mat! Piękna robota. Obejrzyj partię, bo i w wygranej są błędy.','Wygrana. Sprawdźmy, co poszło dobrze.','Przegrana uczy najwięcej, ale tylko jeśli ją obejrzysz. Przejdźmy przez błędy.','Remis. Zobaczmy, czy dało się wycisnąć więcej.',
@@ -55,21 +59,21 @@ export const WZORY=[
 [/^Świetnie! Jedyny dobry ruch/,['Świetnie! Jedyny dobry ruch.','No proszę. To był jedyny dobry ruch.']],
 ...KTO.map(f=>[new RegExp(`^Ruszyć powinien się:? ${f}`),[`Ruszyć powinien się ${f}.`.replace('powinien się wieża','powinna się wieża')]]),
 [/^Najlepsze jest/,['Popatrz na strzałkę. To jest najlepszy ruch.']],[/odmawia\. Partia/,['Rywal odmawia. Partia dopiero się rozkręca.']],[/odmawia remisu/,['Rywal odmawia remisu.']],
-[/to nie to\. Sprawdzam/,null],[/nie działa\./,['To nie to. Rywal ma na to odpowiedź. Szukaj dalej: szachy, bicia, groźby.','Nie, nie. Policz jeszcze raz, co odpowie rywal.','Jeszcze nie. Spokojnie, szukaj dalej.']],
+[/^Po \S+ coś tracisz/,['Zaraz, zaraz. Coś zostaje bez obrony. Popatrz jeszcze raz.']],[/to nie to\. Sprawdzam/,null],[/nie działa\./,['To nie to. Rywal ma na to odpowiedź. Szukaj dalej: szachy, bicia, groźby.','Nie, nie. Policz jeszcze raz, co odpowie rywal.','Jeszcze nie. Spokojnie, szukaj dalej.']],
 [/^To twoja pozycja/,['To jest pozycja z twojej partii. Znajdź coś lepszego.']],[/^Tak! .* jest dużo lepsze/,['Tak! To jest dużo lepsze niż to, co było w partii.']],[/Zagraj to i zobacz/,['Zagraj to i zobacz dlaczego.']],
 [/Graj ruchy ze strzałki i czytaj/,['Graj ruchy ze strzałki, a ja ci powiem, po co są.']],[/^W repertuarze jest/,['W repertuarze jest inny ruch. Popatrz na strzałkę.']],[/^Błędów:/,['Było kilka potknięć. Spróbuj od razu jeszcze raz.']],[/^Bez błędu\. Następna/,['Bez błędu. Wrócimy do tego za parę dni.']],[/^Do powtórki dziś/,['Masz na dziś otwarcie do powtórki.']],
 [/Zaliczone w \d/,['Zaliczone! Za kilka dni zrób to jeszcze raz, szybciej.']],[/^Tu wygrana uciekła/,['Tu wygrana uciekła. Cofnij i spróbuj inaczej.']],[/^Tym ruchem remis przepadł/,['Tym ruchem remis przepadł. Cofnij i spróbuj inaczej.']],
-[/to nie to\. /,['To nie to. Spróbuj jeszcze raz.']],[/^Też dobrze, silnik/,['Też dobrze, silnik się ze mną zgadza.']],
+[/to nie to\. /,['To nie to. Spróbuj jeszcze raz.']],[/^Też dobrze\. Tu gramy/,['Też dobrze, silnik się ze mną zgadza.']],[/^(Mat|Tak jest|Czysta robota|Wszystko bez błędu)\.$/,['Pięknie.','Tak jest!','Czysto policzone.']],[/^Pozycj[ae] z potknięciem/,['Znalezione, ale z potknięciem. Wróci w powtórkach.']],[/^Też dobrze, silnik/,['Też dobrze, silnik się ze mną zgadza.']],
 [/^Znalazłem \d+ mom/,['Znalazłem miejsca, w których partia ci uciekała. Obejrzyj je po kolei.']],[/^Sprawdzasz własny/,null],
 [/^Dzień dobry, jestem Stefan/,['Dzień dobry, jestem Stefan. Ta pani w głębi sali, pod oknem, to Irena, mistrzyni klubu. Ogrywa tu wszystkich. Ciebie na razie też, ale od tego masz mnie.']],[/^Najsłabszy motyw/,['Popatrz, jaki motyw idzie ci najsłabiej. Dziesięć zadań dziennie przez tydzień i zobaczysz różnicę.']]];
 export const idKw=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return'k'+(h>>>0).toString(36)};
-export const wszystkie=()=>[...new Set([...Object.values(K),...Object.values(NAZ),...Object.values(MOT).map(v=>v[4]),...WZORY.flatMap(w=>w[1]||[])])];
+export const wszystkie=()=>[...new Set([...Object.values(K),...Object.values(KU),...Object.values(NAZ),...Object.values(MOT).map(v=>v[4]),...WZORY.flatMap(w=>w[1]||[])])];
 const poDl=Object.keys(K).sort((a,b)=>b.length-a.length);
 // tekst z dymka -> lista wersji do przeczytania (albo null); wersja to tekst albo kilka tekstów po kolei
 export function znajdz(html){const v=baza(html),t=czysc(html);let d=null;
   const z=String(html).match(/<br><b>([^<]+):<\/b> ([^<]+)/);if(z)d=K[czysc(`Motyw: ${z[1]}. ${z[2]}`)];
   else{const l=t.match(/Lepsze było \S+ \((widelec|związanie|szpila|atak z odsłony)/);if(l&&!v?.some(x=>x.includes(l[1].slice(0,5))||Object.values(MOT).some(m=>m.includes(x))))d=MOT[l[1]][4]}
   return d?(v||['']).map(x=>[x,d].filter(Boolean)):v}
-function baza(html){const t=czysc(html);if(K[t])return[K[t]];for(const [w,v] of WZORY)if(w.test(t))return v;
+function baza(html){const t=czysc(html);if(K[t])return[K[t]];const u=KU[t]||KU[t.replace(/^Mat\. /,'')];if(u)return[u];for(const [w,v] of WZORY)if(w.test(t))return v;
   const b=czysc(String(html).replace(/^\s*<b[^>]*>.*?<\/b>/,''));if(b[0]=='.')return null;if(K[b])return[K[b]];for(const [w,v] of WZORY)if(w.test(b))return v;
   const p=poDl.find(k=>t.startsWith(k)||b.startsWith(k))||poDl.find(k=>k.length>25&&t.endsWith(k));return p?[K[p]]:null}

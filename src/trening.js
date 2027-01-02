@@ -16,9 +16,11 @@ export const ZNAK={zad:'zadania',powt:'powt',otw:'otwarcia',lek:'lekcje',par:'gr
 // czas treningu: jeden krok albo razem
 export const czT=A.czT=k=>{const t=dzien().tc||{};return k?t[k]||0:Object.values(t).reduce((a,b)=>a+b,0)};
 A.krokT=()=>trwaT()&&GDZIE[S.tr.k]?.includes(A.widok)?S.tr.k:null;
+// debiut, którego ostatnio się uczyłeś, prowadzimy do końca, zanim wrócimy do debiutu z etapu
+const ciag=()=>{const l=linie.find(l=>l.o.id==S.toku.ost.os&&!S.otw[l.id]);return l&&{t:'Otwarcie: '+l.o.nazwa,a:'otwarcia/'+l.id}};
 const naj=(l,f)=>[...l].sort((a,b)=>f(a)-f(b))[0];
 export function kroki(){
-  const d=dzien(),z=zad(etapTeraz()),brak=w=>z.find(x=>x.p<1&&w.test(x.t)),pw=zalegle(S.powt).length,po=zalegle(S.otw).length,pl=zalegle(S.lekcje).length,x=ostatnie(),lk=x.find(q=>q.t!='o'),oo=x.find(q=>q.t=='o'),ol=lk&&opisToku(lk),oz=oo&&opisToku(oo),ot=brak(/^Otw/),nk=brak(/^(Lek|Koń)/),pom=S.tr.d==data()?S.tr.pom:{},ile=pw&&d.powt<POWT?Math.min(pw,POWT-d.powt):0;
+  const d=dzien(),z=zad(etapTeraz()),brak=w=>z.find(x=>x.p<1&&w.test(x.t)),pw=zalegle(S.powt).length,po=zalegle(S.otw).length,pl=zalegle(S.lekcje).length,x=ostatnie(),lk=x.find(q=>q.t!='o'),oo=x.find(q=>q.t=='o'),ol=lk&&opisToku(lk),oz=oo&&opisToku(oo),ot=ciag()||brak(/^Otw/),nk=brak(/^(Lek|Koń)/),pom=S.tr.d==data()?S.tr.pom:{},ile=pw&&d.powt<POWT?Math.min(pw,POWT-d.powt):0;
   const kon=naj(KONCOWKI,k=>S.konc[k.id]||0),ks=kursDnia(),ksT=ks&&(!nk||new Date().getDate()%2==0);
   return[
     {id:'zad',t:ILE+' zadań',p:d.zad/ILE,n:`${Math.min(ILE,d.zad)} z ${ILE}`,a:'zadania/rank'},
