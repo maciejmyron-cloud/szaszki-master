@@ -1,7 +1,7 @@
 // Kursy: każdy to rozdziały z krokami (klocki w kursy/klocki.js). Zadania Lichess po numerach wkłada narzedzia/kursy.mjs do kursy/zadania.js.
 import {S,zalegle} from './pamiec.js';
-import maty from './kursy/maty.js';import taktyka from './kursy/taktyka.js';import capablanca from './kursy/capablanca.js';import pionowe from './kursy/pionowe.js';import wieze from './kursy/wieze.js';import ofiary from './kursy/ofiary.js';
-export const KURSY=[maty,taktyka,capablanca,pionowe,wieze,ofiary];
+import zfilmu from './kursy/film.js';import maty from './kursy/maty.js';import taktyka from './kursy/taktyka.js';import capablanca from './kursy/capablanca.js';import pionowe from './kursy/pionowe.js';import wieze from './kursy/wieze.js';import ofiary from './kursy/ofiary.js';
+export const KURSY=[zfilmu,maty,taktyka,capablanca,pionowe,wieze,ofiary];
 export const ROZDZ=KURSY.flatMap(c=>c.r.map((r,i)=>({id:c.id+'-'+i,c,r,nr:i+1})));
 export const zrobR=c=>c.r.filter((_,i)=>S.kursy[c.id+'-'+i]).length;
 // następny rozdział: w kursie, który ostatnio ruszałeś (albo po podanym rozdziale), a gdy ten skończony, w pierwszym nieskończonym

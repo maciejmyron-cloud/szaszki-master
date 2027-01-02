@@ -10,6 +10,7 @@ Kod w `src/` i `narzedzia/`: GPL-3.0.
 | supabase-js | Supabase | MIT |
 | Zadania (`zasoby/zadania.js`, `src/kursy/zadania.js`) | [baza Lichess](https://database.lichess.org/#puzzles) | CC0 |
 | Kursy (`src/kursy/`): przykłady i zasady | J. R. Capablanca, [Chess Fundamentals](https://www.gutenberg.org/ebooks/33870) (1921) | domena publiczna |
+| Kurs „Zasady z filmu”: rady i debiuty | film [The ONLY Chess Guide you need](https://www.youtube.com/watch?v=r7WNog6y-UU), ChessPage1 | objaśnienia własne, bez cytatów |
 | Kursy: kolejność tematów | wzorowana na [Lichess Practice](https://lichess.org/practice), objaśnienia własne | |
 | Figury 2D „Staunton” i „Klubowe” | sadsnake1 | CC BY-NC-SA 4.0 (tylko niekomercyjnie) |
 | Figury 2D „Grube” | avi | CC BY-NC-SA 4.0 (tylko niekomercyjnie) |
